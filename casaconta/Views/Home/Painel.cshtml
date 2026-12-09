@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Painel";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h2>Bem-vindo ao CasaConta!</h2>
+        <p class="text-muted">Acompanhe e organize as despesas da sua casa.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h5>Total de despesas</h5>
+                <h3 class="text-primary">
+                    @(((decimal)ViewBag.TotalDespesas).ToString("C"))
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h5>Despesas pagas</h5>
+                <h3 class="text-success">
+                    @(((decimal)ViewBag.DespesasPagas).ToString("C"))
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h5>Despesas pendentes</h5>
+                <h3 class="text-danger">
+                    @(((decimal)ViewBag.DespesasPendentes).ToString("C"))
+                </h3>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm p-4 mt-4">
+        <h4>Resumo de gastos por morador</h4>
+        <p class="text-muted">Gastos de cada morador neste mês.</p>
+
+        @if (ViewBag.GastosPorMorador.Count > 0)
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Morador</th>
+                        <th>Total gasto</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var morador in ViewBag.GastosPorMorador)
+                    {
+                        <tr>
+                            <td>@morador.Nome</td>
+                            <td>@(((decimal)morador.Total).ToString("C"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>Nenhuma despesa cadastrada neste mês.</p>
+        }
+    </div>
+
+
+    <div class="card shadow-sm p-4">
+        <h4>Gerenciar despesas</h4>
+        <p class="text-muted">Cadastre e acompanhe seus lançamentos.</p>
+
+        <a href="/Lancamento" class="btn btn-primary">
+            Ver lançamentos
+        </a>
+
+        <a href="/Categoria" class="btn btn-warning mt-2">
+            Gerenciar categorias
+        </a>
+
+        <a href="/Lancamento/Create" class="btn btn-success mt-2">
+            Nova despesa
+        </a>
+    </div>
+</div>

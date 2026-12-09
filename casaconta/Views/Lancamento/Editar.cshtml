@@ -1,0 +1,43 @@
+﻿@model casaconta.Models.Lancamento
+
+@{
+    ViewData["Title"] = "Editar despesa";
+}
+
+<div class="container mt-4">
+    <h2>Editar despesa</h2>
+
+    <form asp-action="Editar" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Descricao" class="form-label">Descrição</label>
+            <input asp-for="Descricao" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Valor" class="form-label">Valor (R$)</label>
+            <input asp-for="Valor" type="number" step="0.01" min="0.01"
+                   class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DataLancamento" class="form-label">Data</label>
+            <input asp-for="DataLancamento" type="date" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CategoriaId" class="form-label">Categoria</label>
+            <select asp-for="CategoriaId" asp-items="ViewBag.Categorias"
+                    class="form-select"></select>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Pago" class="form-check-input" />
+            <label asp-for="Pago" class="form-check-label">Despesa paga</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

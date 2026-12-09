@@ -1,8 +1,28 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "CasaConta";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">CasaConta</h1>
+        <p class="lead">Organize as despesas da sua casa em um só lugar.</p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 text-center">
+                <h3>Entrar</h3>
+                <p>Acesse sua conta para acompanhar suas despesas.</p>
+                <a href="/Home/Login" class="btn btn-primary">Fazer login</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 text-center">
+                <h3>Cadastrar</h3>
+                <p>Crie sua conta para começar a organizar seus gastos.</p>
+                <a href="/Home/Cadastro" class="btn btn-success">Criar conta</a>
+            </div>
+        </div>
+    </div>
 </div>
