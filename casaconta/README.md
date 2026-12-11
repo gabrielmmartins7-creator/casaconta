@@ -62,10 +62,12 @@ Hash de senhas
 📸 Capturas de tela do sistema
 As capturas de tela reais do CasaConta estão disponíveis na pasta compartilhada do Google Drive.
 📷 ACESSAR GALERIA DE PRINTS DO CASACONTA
+https://drive.google.com/drive/folders/1jfndgYhON9_KUVXJEIE91BCT_W3h6krD?usp=sharing
 As imagens apresentam as telas e funcionalidades desenvolvidas durante o projeto.
 🎥 Vídeo de demonstração
 O vídeo apresenta uma demonstração prática do CasaConta, mostrando a navegação pelo sistema e suas principais funcionalidades.
 ▶️ ASSISTIR AO VÍDEO DE DEMONSTRAÇÃO DO CASACONTA
+https://photos.icloud.com/shared/album/0a95cPkTf6-5oLwmamM3Th6Rw
 Estrutura do projeto
 text
 casaconta/
